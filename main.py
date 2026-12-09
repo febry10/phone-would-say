@@ -26,8 +26,9 @@ def main():
     lines = text.splitlines()
     assert len(lines) == 1, "expected exactly 1 line"
     assert 1 <= len(lines[0]) <= 200, "line must be 1-200 chars"
+    assert text == ENTRY + "\n", "read-back content does not match ENTRY exactly"
     words = len(lines[0].split())
-    print(f"Wrote {len(lines[0])} chars, {words} words to {path}")
+    print(f"Wrote {len(lines[0])} chars, {words} words to {path} (round-trip verified: content == ENTRY)")
 
 
 if __name__ == "__main__":
